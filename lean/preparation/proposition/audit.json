@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the empty input word as the monoid identity. The image of each individual generator has positive length.",
+      "clause": "binary-nonerasing",
+      "conclusion": "The quantified morphisms are exactly the binary word morphisms in the stated domain once the remaining hypotheses are imposed.",
+      "definitions": "Fin 2 represents the alphabet, List represents its finite words, and flatMap extends the two generator images to concatenation of words.",
+      "dependencies": "The free-monoid extension in §1 justifies using only the two images. Iteration then uses repeated application of that extension.",
+      "hypotheses": "Theorem 1 starts with a nonerasing binary morphism. Positive image length for each letter is equivalent to nonerasing on every nonempty finite word.",
+      "nonvacuity": "The images ab and ab give a concrete nonerasing morphism over both letters and satisfy the other target hypotheses as well.",
+      "quantifiers": "The quantifier ranges over every binary morphism. Nonerasing checks the image of each of the two letters individually.",
+      "scope_and_credit": "The binary nonerasing domain comes from Filimonova and Puzynina's Theorem 1 and their definitions of words and morphisms in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At iterate zero the required prefix is the single letter a. Only a is designated for prolongation and the suffix w must be nonempty.",
+      "clause": "prolongation-and-generated-word",
+      "conclusion": "The compatible prefixes determine exactly one infinite word, so the guarded quantifier over x in Lean expresses the statement about the generated word.",
+      "definitions": "Prolongable requires f(0) to be 0 followed by a nonempty list. IsFixedWord tests equality with every iterate prefix of its exact length.",
+      "dependencies": "Prefix existence and uniqueness use the nonempty prolongation suffix together with nonerasing under all finite iterations, as set out in §1.",
+      "hypotheses": "From f(a) = aw and nonerasing, each iterate is a proper prefix of the next. Their lengths grow without bound.",
+      "nonvacuity": "The increasing sequence of compatible finite prefixes defines an infinite word for every admitted morphism, making the IsFixedWord premise realizable.",
+      "quantifiers": "There is a nonempty suffix of f(a) after the first letter a. For the generated word the prefix condition holds for every iterate, including zero.",
+      "scope_and_credit": "The generated word is the prefix limit used by Filimonova and Puzynina. The auxiliary two-letter prolongation form in §3.2 is outside the hypotheses of their stated question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth power is the two-by-two identity and fails the positivity test. The nonerasing hypothesis rules out the zero incidence matrix.",
+      "clause": "primitive-and-rank-one",
+      "conclusion": "The two Lean predicates select exactly the primitive branch with second eigenvalue zero in Theorem 1.",
+      "definitions": "The two Parikh columns give the incidence matrix. The entries of its kth power count the occurrences in the kth images, and the displayed cross-product equality expresses determinant zero.",
+      "dependencies": "Application to the paper's eigenvalue convention uses the determinant as the product of the two eigenvalues and their ordering by absolute value.",
+      "hypotheses": "Primitivity is equivalent to positivity of all entries of some positive matrix power. Since the incidence matrix is nonzero by nonerasing, determinant zero gives rank one and is equivalent to the second eigenvalue vanishing.",
+      "nonvacuity": "For the image pair ab and ab, the incidence matrix is the positive all-ones matrix of rank one, so primitivity already holds at exponent one.",
+      "quantifiers": "One positive exponent k must work simultaneously for both starting letters and both letters whose occurrences are required.",
+      "scope_and_credit": "The hypothesis is scoped to Filimonova and Puzynina's second bullet. The other bullets treat nonzero second eigenvalue and nonprimitive morphisms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural r can be zero. The constraint 0 < p makes every factor a genuine period block and includes length one when applicable.",
+      "clause": "eventual-abelian-periodicity",
+      "conclusion": "The blocks starting at r cover the infinite tail, and conversely any decomposition into nonempty equal-Parikh blocks gives just such a positive period and a preperiod.",
+      "definitions": "Each factor is taken at its specified index and length. Equality of Parikh vectors fixes both letter counts and therefore fixes the length.",
+      "dependencies": "The equivalence of equal counts and the manuscript's block definition uses that every letter of a finite word belongs to the binary alphabet.",
+      "hypotheses": "The property concerns the infinite generated word selected by IsFixedWord. The shared vector of its first tail block sets the comparison for all blocks.",
+      "nonvacuity": "The word generated by the image pair ab and ab has r = 0 and p = 2. The source also supplies an example within the domain whose generated word lacks eventual abelian periodicity in Proposition 3.",
+      "quantifiers": "There exist a finite preperiod length r and a positive block length p. Every natural block index is then tested at r plus that index times p.",
+      "scope_and_credit": "Section 1 defines eventual abelian periodicity and names its zero-preperiod case pure. The question in §4 keeps the allowance of a finite preperiod.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is inclusive. At K = 0 the distinct singleton images cannot have rotations whose blocks share a vector, so that iterate could supply no witness.",
+      "clause": "computable-cutoff",
+      "conclusion": "Eventual abelian periodicity holds exactly when a cyclic witness exists at a positive iterate up to the computed cutoff. The finite upper limit and finite decompositions implement the requested algorithmic test.",
+      "definitions": "The bound has type Word × Word → ℕ and Computable bound expresses effective calculation from the two finite images. K is the iteration count in the cyclic witness.",
+      "dependencies": "The unbounded equivalence is the second clause of Theorem 1. Theorem 2 supplies source context for pure abelian periodicity, and the cited TrureTuring result provides the arbitrary-preperiod bound used by the proof.",
+      "hypotheses": "The equivalence applies to every morphism satisfying the full four hypotheses and to its unique generated word. The function is total on all pairs of finite words.",
+      "nonvacuity": "The admitted pair ab and ab has a witness at exponent one, and the assertion ranges over all other pairs satisfying the hypotheses as well.",
+      "quantifiers": "A single total computable function is chosen before f or x. For each admitted f and its generated x the witness may choose its own K within the common input-dependent bound.",
+      "scope_and_credit": "The open question is due to Filimonova and Puzynina. Section 4 calls the exponent M and the criterion in Theorem 1 calls it K. TrureTuring receives separate credit for the later effective equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite word cuts allow an empty prefix or suffix. In particular an unshifted decomposition is available when both prefixes are empty.",
+      "clause": "iterate-factorizations",
+      "conclusion": "The whole kth image of a is u followed by v, and the whole kth image of b is u prime followed by v prime.",
+      "definitions": "The recursive image function computes actual morphism iterates from singleton words. List append expresses the manuscript's concatenation in each factorization.",
+      "dependencies": "The four chosen words feed directly into the prefix equality and the two rotation checks in OriginalCyclicBlockWitness.",
+      "hypotheses": "The same morphism and the single bounded exponent are used for letters a and b. The later Parikh condition links the selected prefixes.",
+      "nonvacuity": "For f(a) = f(b) = ab and K = 1, both cut prefixes can be empty and both suffixes can be ab.",
+      "quantifiers": "There exist four finite words, with both factorizations at the same positive iterate K selected for this morphism.",
+      "scope_and_credit": "The order of factors comes from Filimonova and Puzynina's Theorem 1, second bullet. Their k-fold images are represented directly by the Lean recursion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cuts may be empty. The rotated image of each letter is nonempty by nonerasing, so requiring a nonempty list of nonempty blocks preserves the paper's witness.",
+      "clause": "common-parikh-rotation-blocks",
+      "conclusion": "Both full rotations admit exact concatenations of blocks, with abelian-equivalent periods shared across the two rotations as the paper requires.",
+      "definitions": "AbelianEq compares complete Parikh vectors. Blocks flattens a list of nonempty words to the entire rotation and uses the same vector for both decompositions.",
+      "dependencies": "The exact common vector is essential: integer counts give block length and exact abelian equivalence on the binary alphabet.",
+      "hypotheses": "The rotations use the same four words from the kth-image factorizations and move each prefix after its corresponding suffix.",
+      "nonvacuity": "When both images are ab and both cut prefixes are empty, each rotation has the single block ab with the shared counts of one a and one b.",
+      "quantifiers": "The chosen prefixes have equal counts for every letter. There is one common vector P and a finite nonempty block list for each rotation, and every block of either list has vector P.",
+      "scope_and_credit": "The cyclic witness is the one in Filimonova and Puzynina's Theorem 1. The TrureTuring bounded theorem uses the original witness for both directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a5791ed21093579e8516b83f9f842849505a59ff171beff4648fed508d728b5",
+  "repository": "lean4human/L4H-20261210-062742-1B59-filimonova-puzynina-2026-rank-one-iteration-bound",
+  "reviewer_operation": "site-review-JJIDumQ4bFOerMpeSq4QltSw4qVJywQO3ZWEKxqkYbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 20 question asks for a computable bound on the positive exponent in Theorem 1's second bullet. The audit accounts for the binary free-monoid domain, nonerasing and prolongation, the generated word, primitivity and rank, eventual abelian periodicity, a uniform computable bound, the two factorizations and full cyclic rotations with a shared Parikh vector. It retains both implications and covers a preperiod of any finite length. Theorem 2 covers pure abelian periodicity in the source. The separate non-binary question in §4 has its own coordinate.",
+  "source_digest": "a95ca7008371bf4cd794ca7276786b12ed29f4946e6704d9c7614c75f95c9841",
+  "target_id": "proposition"
+}
