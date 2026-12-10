@@ -24,6 +24,30 @@
           "value": "可计算上界将定理 1 的秩一分支化为对迭代次数、切分位置和块分解的有限搜索。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero preperiod and empty pieces of a cut are available. Period blocks have positive length. Both rotations are nonempty by nonerasing, and every primitive exponent and witness exponent is positive.",
+        "correspondence": {
+          "conclusion": "One computable natural-valued function of the two images bounds a positive iterate in a biconditional. The two iterates factor into four words with equal prefix Parikh vectors, and both full rotations admit nonempty blocks of one common Parikh vector.",
+          "correspondence": "The frozen README and both decoded portal readings preserve the domain, the arbitrary finite preperiod, the existential computable bound, and both directions. Every source clause is tied to an exact frozen manuscript excerpt and an exact Lean fragment.",
+          "definitions": "Finite words are lists of two letters, the morphism acts by concatenating its letter images, and Parikh equivalence is equality of counts for both letters. The generated word is specified by all iterate prefixes.",
+          "hypotheses": "The morphism is binary, nonerasing, prolongable on the designated letter, and primitive. Nonerasing makes the incidence matrix nonzero, so determinant zero is equivalent to its rank being one and to the paper's second eigenvalue being zero.",
+          "reviewer": "site-review-JJIDumQ4bFOerMpeSq4QltSw4qVJywQO3ZWEKxqkYbU",
+          "scope": "This is the first question in §4 about the rank-one branch with preperiod. The same paragraph's question about extending the characterization to non-binary alphabets concerns a separate target.",
+          "source_statement": "The first question in §4, p. 20, asks for an effective upper bound on the exponent in the rank-one clause of Theorem 1 on p. 2. The label M in §4 refers to that exponent K."
+        },
+        "dependencies": "Source correspondence uses §1, Theorem 1's second clause, the proof in §3.2.3, and the conclusion in §4. The formal proof file invokes the separately credited fixed upstream theorem and supplies the computability obligation for its explicit bound.",
+        "domains": "The alphabet is Fin 2 with a mapped to 0 and b to 1. Words and image pairs are finite lists and pairs of lists. Infinite words are functions from natural indices, and preperiods, positive periods, and positive iteration indices have their intended natural domains.",
+        "evidence": {
+          "audit_sha256": "f955362c0ba4f0f2e9b50e8d06ee9c839fa5fd8efb795b7a540056e83e8dd2a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a5791ed21093579e8516b83f9f842849505a59ff171beff4648fed508d728b5"
+        },
+        "nonvacuity": "The morphism sending both letters to ab satisfies all hypotheses and generates (ab) repeated indefinitely. Its uncut rotations at exponent one supply a witness. The paper's ab and bbaa example also satisfies the hypotheses and has no eventual abelian period.",
+        "preparer": "site-publication-12140f272d8562abb760e01c2eefe36b6dda693e",
+        "reviewer": "site-review-JJIDumQ4bFOerMpeSq4QltSw4qVJywQO3ZWEKxqkYbU",
+        "source_sha256": "a95ca7008371bf4cd794ca7276786b12ed29f4946e6704d9c7614c75f95c9841",
+        "target_digest": "82729554de23fa7e659510901f2c2efeff34d19b1b80c5a604cbc08d34e908e6"
+      },
       "source": {
         "authors": [
           "Arina Filimonova",
@@ -35,7 +59,7 @@
         "revision": "12140f272d8562abb760e01c2eefe36b6dda693e",
         "sha256": "a95ca7008371bf4cd794ca7276786b12ed29f4946e6704d9c7614c75f95c9841"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82729554de23fa7e659510901f2c2efeff34d19b1b80c5a604cbc08d34e908e6"
     }
   }
